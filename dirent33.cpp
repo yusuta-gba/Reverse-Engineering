@@ -17,17 +17,13 @@
 
 using namespace std;
 
-
-/*                      
-               struct statx_timestamp stx_atime;  
-               struct statx_timestamp stx_btime;  
-               struct statx_timestamp stx_ctime;  
-  */
+                      
+    
+  
 
 void   permissions(const char * file,struct stat * a)
 {
-        //struct stat st;
-        char perm1[10];
+    char perm1[10];
     if(stat(file, a) == 0){
 	mode_t perm = a->st_mode;
         perm1[0] = (perm & S_IRUSR) ? 'r' : '-';
@@ -43,9 +39,6 @@ void   permissions(const char * file,struct stat * a)
          printf("%s ", perm1);
         return;
     }
-  //  else{
-  //      return perm1;
-//    }
 }
 
 
@@ -68,19 +61,12 @@ struct tm tm;
 		perror("strftime");
 		_exit(1);
 	}
-//	printf("%s", field);
-//	fwrite(buffer, 1, len, stdout);
-	//printf(".%09u", ts->tv_nsec);
-//	len = strftime(buffer, 100, "%z", &tm);
 	if (len == 0) {
 		perror("strftime2");
 		_exit(1);
 	}
 	fwrite(buffer, 1, len, stdout);
-	//printf("\n");
-
-        
-    
+     
 
 }
 ssize_t statx_func(int dfd, const char * filename, unsigned flags,
@@ -98,12 +84,7 @@ struct linux_dirent {
 #define BUF_SIZE 1024
 
 int main( int argc, char * argv[])
-{	 
-	   int flags, opt;
-           int nsecs, tfnd;
-           nsecs = 0;
-           tfnd = 0;
-           flags = 0; 
+{	  
 	    struct dirent * ld;
 	    char * buf;
 	    int atflag;
