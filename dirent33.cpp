@@ -19,9 +19,7 @@ void   permissions(const char * file,struct stat * a, const char * optarg)
 {
       char perm1[10];
        
-    char temp[256]; 
-    bool x = true;
- 
+    char temp[256];  
     if(!strcmp(optarg,".."))
     {
 	strcpy(temp,"../");
@@ -143,8 +141,8 @@ else
 						;
 						int len = 0;
 						do{
-                              				len++;
-		          			  }
+                              	len++;
+		          		  }
 			  			while(temp[len] != '\0');
 						if( max < len)
 							max = len;
