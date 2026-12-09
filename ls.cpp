@@ -28,8 +28,8 @@ void  searchGroup( uid_t uid)
 {
 	// printf(" %d ...\n", uid);
 	// int uid = (int) getuid();
-    enum Zustand { Z1, Z2, Z3, Z4, ende};
-    enum Zustand Z = Z1;
+    enum UseCase { Z1, Z2, Z3, Z4, ende};
+    enum UseCase Z = Z1;
     int i_1, i_2, i_3, i_4;
     ifstream file("/etc/group");
     string line;
