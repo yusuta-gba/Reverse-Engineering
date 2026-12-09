@@ -88,7 +88,7 @@ void  searchGroup( uid_t uid)
 									return ;
 								}
 								 name =   "";
-							         number = "";
+							     number = "";
 								 Z = ende;
 								 break;
 							}
