@@ -26,49 +26,6 @@ using namespace std;
 int max2 = 0;
 char p2[26];
 int ll = 0;
-void determineMaximum()
-{
-   	// printf(" %d ...\n", uid);
-	// int uid = (int) getuid();
-  //  enum UseCase { Z1, Z2, Z3, Z4, ende};
-  //  enum UseCase Z = Z1;
-  //  int i_1, i_2, i_3, i_4;
-    ifstream file("/etc/group");
-    string line;
-    string name;
-    string number;	
-    if (file.is_open()) {
-        while (getline(file, line)) {
-         //   cout << line << endl; 
-			        
-					 for(int i = 0; i<line.length(); i++)
-				         {	
-					
-						
-						if(line.at(i) == ':')
-						{
-					
-						if( max2 < name.length())
-							max2 = name.length();;
-							name = "";
-							printf(" max2 = %d\n", max2);
-							break;
-						}
-						else{
-							name += line.at(i);
-						
-					            }
-	     
-	 				 }
-	}
-	
-        file.close();
-    }
-    else {
- 
-        cerr << "Unable to open file!" << endl;
-    }
-}
 
 void  searchGroup( uid_t uid)
 {
@@ -309,13 +266,7 @@ else
          					<< ": " << strerror(errno) << std::endl;
    						 continue;
 						}
-						/*
-						int ret = statx(fd,ld->d_name,atflag,STATX_ALL ,&statbuf);
-						if(ret == -1)
-						{
-							  cerr << "statx failed on " << fileNameString 
-                              					<< ": " << strerror(errno) << std::endl;
-						} */
+
 						user = getpwuid(statbuf.stx_uid);
 						if(user == NULL)
 						{ cout << "RETURNING NULL" << endl;
