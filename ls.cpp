@@ -25,8 +25,11 @@
 using namespace std;
 int max2 = 0;
 char p2[26];
+char buffer2[100];
+char buffer[100];
 int ll = 0;
-
+int counter = 0;
+int counter2 = 0;
 void  searchGroup( uid_t uid)
 {
 	// printf(" %d ...\n", uid);
@@ -177,7 +180,7 @@ static void print_time(const char *field, struct statx_timestamp *ts, queue<stri
 
 struct tm tm;
 	time_t tim;
-	char buffer[100];
+//	char buffer[100];
 	int len;
 
 	tim = ts->tv_sec;
@@ -185,7 +188,7 @@ struct tm tm;
 		perror("localtime_r");
 		_exit(1);
 	}
-	len = strftime(buffer, 100, "%b %-d %H:%M", &tm);
+	len = strftime(buffer, 100, "%b %-d %H:%M \0", &tm);
 	if (len == 0) {
 		perror("strftime");
 		_exit(1);
@@ -194,7 +197,107 @@ struct tm tm;
 		perror("strftime2");
 		_exit(1);
 	}
-	time_box->push(buffer);
+	bool flag = false;
+	do{
+	    if( flag == false)
+	    {	
+	    	switch(buffer[counter] )
+		{
+			case 48:  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+				
+				  }
+				  	flag = true;	 
+				  break;
+			case 49:  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+				  }
+				  	flag = true;
+				  break;
+			case 50:  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+						  
+				  }
+				       	flag = true;   
+				  break;
+			case 51:  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+				  }  
+					flag = true;
+				  break;
+			case 52:  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+				  }
+					flag = true;
+				  break;
+			case 53:  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+				  }
+					flag = true;
+				  break;
+			case 54:  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+				  }
+					flag = true;
+				  break;
+			case 55:  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+					flag = true;
+				  }
+				  break;
+			case 56:  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+				  }
+					flag = true;
+				  break;
+			case 57:  
+				  buffer2[counter2] = buffer[counter];
+				  if(buffer[counter+1] == ' ')
+				  {	buffer2[counter2+1] = ' ';
+					counter2 = counter2 + 1;
+				  }
+				      flag = true;
+				  break;
+			default:
+				  
+				  buffer2[counter2] = buffer[counter];
+			//	  printf(" 1: %c 2: %c Zaehler %d  \n", buffer[counter], buffer2[counter], counter); 
+				// counter++;
+			//	buffer2[i] = buffer[i];
+			//	;
+			//		flag = false;		
+                   	//			break;
+		} 
+
+              }
+	     else{
+		   buffer2[counter2] = buffer[counter];
+		 
+		 }  
+		counter++;
+		counter2++;	
+	  } while(buffer[counter] != '\0');  
+	counter = 0;
+        counter2 = 0; 
+	time_box->push(buffer2);
 //	fwrite(buffer, 1, len, stdout);
      
 
