@@ -426,6 +426,7 @@ else
 						int offset2 = maximum_group  -  group_box2->front().length();
 						int offset3 = maximum_fileSize - fileSize_box2->front().length();
 						int offset4 = maximum_timeSize - time_box2->front().length();
+						
 						for(int i = 0; i<offset1; i++)
 						{
 							user_box2->front()+=" ";
@@ -434,15 +435,18 @@ else
 						{
 							group_box2->front()+=" ";
 						}
+						string fileSize;
 			    			for(int i = 0; i<offset3; i++)
 						{
-							fileSize_box2->front()+=" ";
+						   //	fileSize_box2->front()+=" ";
+							fileSize+=" ";
 						} 
+						fileSize+=fileSize_box2->front();
 						for(int i = 0; i<offset4; i++)
 						{
 							time_box2->front()+=" ";
 						}
-					cout  << permission_box->front() << " " << user_box2->front() << " " <<  group_box2->front() << " " << fileSize_box2->front()
+					cout  << permission_box->front() << " " << user_box2->front() << " " <<  group_box2->front() << " " << fileSize
 					<< " " << time_box2->front() << " " << name_box->front() << endl;	
 					permission_box->pop();
 					user_box2->pop();
