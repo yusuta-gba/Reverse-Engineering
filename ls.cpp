@@ -171,17 +171,13 @@ void   permissions(const char * file,struct stat * a, const char * optarg, queue
         		perm1[9] = '\0';
 			if( (perm & S_IFMT ) == S_IFDIR)
 			{                       
-		//		printf("IT IS A DIRECTORY  %s\n", temp+1);
-					DIR * d = opendir(temp+1);
-	    		//		int fd = dirfd(d);
+				
+					DIR * d = opendir(temp);
 					if( d != NULL)
 					{
 	    			while((ld = readdir(d)) != NULL)
-					   {
-					//	const char * fileName = ld->d_name;
-								//	printf(" %--> %s\n", ld->d_name);	
+					   {	
 									if (stat(ld->d_name,b)) {
-        							//		 cout << ld->d_name << " is a Sub directory.\n";
 										if((b->st_mode & S_IFMT) == S_IFDIR)
 										{ 	counter3++;      }
     									} 
@@ -198,14 +194,10 @@ void   permissions(const char * file,struct stat * a, const char * optarg, queue
 				counter5++;
 			}
 			counter5++;
-	//		printf("counter = %d, counter2 = %d\n", counter4, counter5);
 			counter3 = 0;
 			if(counter5 > parameter)
 				parameter = counter5;
 			counter5=0;			
-		//	permission_box->push(perm1);
-         	//	printf("%s ", perm1);
-        	//	return;
     				    }
     			permission_box->push(perm1);
                        	
@@ -492,7 +484,7 @@ else
 					}
 					else
 					{ int x = 0;
-					cout  << permission_box->front()  << " " << x << " " << user_box2->front() << " " <<  group_box2->front() << " " << fileSize
+					cout  << permission_box->front()  << " " << setfill(' ') << setw(parameter) <<  x << " " << user_box2->front() << " " <<  group_box2->front() << " " << fileSize
 					<< " " << time_box2->front() << " " << name_box->front() << endl;
 					}
 					permission_box->pop();
