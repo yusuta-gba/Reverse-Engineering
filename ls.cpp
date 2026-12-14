@@ -179,13 +179,16 @@ void   permissions(const char * file,struct stat * a, const char * optarg, queue
 					   {	
 									if (stat(ld->d_name,b)) {
 										if((b->st_mode & S_IFMT) == S_IFDIR)
-										{ 	counter3++;      }
+										{
+										//	printf(" IT IS A SUBDIRECTORY %s\n", ld->d_name);	
+											counter3++;      
+										}
     									} 
         								
 					   }
 				        }
 			
-			SubFolder->push(counter3);
+			SubFolder->push(counter3 +3);
 			int counter4 = counter3;
 		
 			while(counter4 >= 10)
@@ -198,7 +201,10 @@ void   permissions(const char * file,struct stat * a, const char * optarg, queue
 			if(counter5 > parameter)
 				parameter = counter5;
 			counter5=0;			
-    				    }
+    		         }
+			else{
+				SubFolder->push(counter3);
+			    }
     			permission_box->push(perm1);
                        	
 			    }
