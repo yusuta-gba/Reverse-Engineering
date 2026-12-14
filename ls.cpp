@@ -21,8 +21,10 @@
 #include <cstring>
 #include <queue>
 #include <cerrno>
-
+#include <iomanip>
+#include <filesystem>
 using namespace std;
+namespace fs = filesystem;
 int max2 = 0;
 char p2[26];
 char buffer2[100];
@@ -30,6 +32,10 @@ char buffer[100];
 int ll = 0;
 int counter = 0;
 int counter2 = 0;
+int counter3 = 0;
+int counter5 = 0;
+int parameter = 0;
+queue<int> * SubFolder;
 void  searchGroup( uid_t uid)
 {
 	// printf(" %d ...\n", uid);
@@ -134,8 +140,8 @@ void   permissions(const char * file,struct stat * a, const char * optarg, queue
       char perm1[10];
        
     char temp[256]; 
-    bool x = true;
- 
+    struct dirent * ld;
+    struct stat * b; 
     if(!strcmp(optarg,".."))
     {
 	strcpy(temp,"../");
@@ -163,17 +169,51 @@ void   permissions(const char * file,struct stat * a, const char * optarg, queue
         		perm1[7] = (perm & S_IWOTH) ? 'w' : '-';
         		perm1[8] = (perm & S_IXOTH) ? 'x' : '-';
         		perm1[9] = '\0';
-			permission_box->push(perm1);
-         	//	printf("%s ", perm1);
-        		return;
-    				    }
-    		
+			if( (perm & S_IFMT ) == S_IFDIR)
+			{                       
+		//		printf("IT IS A DIRECTORY  %s\n", temp+1);
+					DIR * d = opendir(temp+1);
+	    		//		int fd = dirfd(d);
+					if( d != NULL)
+					{
+	    			while((ld = readdir(d)) != NULL)
+					   {
+					//	const char * fileName = ld->d_name;
+								//	printf(" %--> %s\n", ld->d_name);	
+									if (stat(ld->d_name,b)) {
+        							//		 cout << ld->d_name << " is a Sub directory.\n";
+										if((b->st_mode & S_IFMT) == S_IFDIR)
+										{ 	counter3++;      }
+    									} 
+        								
+					   }
+				        }
+			
+			SubFolder->push(counter3);
+			int counter4 = counter3;
 		
-     
-     
+			while(counter4 >= 10)
+			{
+				counter4 = counter4 / 10;
+				counter5++;
+			}
+			counter5++;
+	//		printf("counter = %d, counter2 = %d\n", counter4, counter5);
+			counter3 = 0;
+			if(counter5 > parameter)
+				parameter = counter5;
+			counter5=0;			
+		//	permission_box->push(perm1);
+         	//	printf("%s ", perm1);
+        	//	return;
+    				    }
+    			permission_box->push(perm1);
+                       	
+			    }
+		return;
+
+
 }
-
-
 static void print_time(const char *field, struct statx_timestamp *ts, queue<string> * time_box)
 {
 
@@ -333,7 +373,7 @@ int main( int argc, char * argv[])
    queue<string> * group_box2 = new queue<string>();
    queue<string> * fileSize_box2 = new queue<string>();
    queue<string> *  time_box2  = new queue<string>();
-
+           SubFolder   = new queue<int>();
 //   determineMaximum();
 //   printf("%d\n",max2);
 	if(argc == 1)
@@ -446,14 +486,24 @@ else
 						{
 							time_box2->front()+=" ";
 						}
-					cout  << permission_box->front() << " " << user_box2->front() << " " <<  group_box2->front() << " " << fileSize
+					if(! SubFolder->empty())
+					{cout  << permission_box->front() << " " << setfill(' ') << setw(parameter) << SubFolder->front() << " " << user_box2->front() << " " <<  group_box2->front() << " " << fileSize
 					<< " " << time_box2->front() << " " << name_box->front() << endl;	
+					}
+					else
+					{ int x = 0;
+					cout  << permission_box->front()  << " " << x << " " << user_box2->front() << " " <<  group_box2->front() << " " << fileSize
+					<< " " << time_box2->front() << " " << name_box->front() << endl;
+					}
 					permission_box->pop();
 					user_box2->pop();
 					group_box2->pop();
 					fileSize_box2->pop();
 					time_box2->pop(),
 					name_box->pop();
+					if(!SubFolder->empty())
+						SubFolder->pop();
+					counter5=0;
 					}  
 					break;
 		//		default:
