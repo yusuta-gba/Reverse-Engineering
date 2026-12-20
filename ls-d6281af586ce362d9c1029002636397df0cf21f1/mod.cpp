@@ -38,7 +38,7 @@ int main(int argc, char * argv[]) {
     temp = temp - precEntry;
 	temp = ~temp;
 	temp = temp + 1;
-        memcpy(&shellcode[offset_q + 1], &temp, sizeof(temp));
+    memcpy(&shellcode[offset_q + 1], &temp, sizeof(temp));
 	printf("x86 OFFSSET: %x\n", temp);
     std::fstream file(argv[1],
                       std::ios::in | std::ios::out | std::ios::binary);
