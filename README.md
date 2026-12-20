@@ -1,6 +1,5 @@
-
-# Reverse-Engineering
  ![hippo](https://github.com/yusuta-gba/Reverse-Engineering/main/image.png)
+# Reverse-Engineering
 The ls Binary is simply reconstructed. There is a C++ Code:
 <li>  This Binary works on Arch Linux <a href=https://github.com/yusuta-gba/Reverse-Engineering/blob/main/ls.cpp>ls-Binary</a></li>
 The mv Binary can be reconstructed, there is a paper about that:
