@@ -34,8 +34,8 @@ int main(int argc, char * argv[]) {
 	uint32_t  offset_shellcode = offset_q;
 	uint32_t temp;
 	unsigned int precEntry = 0x407ee0;
-        temp = (entry_address + offset_shellcode + 5);
-        temp = temp - precEntry;
+    temp = (entry_address + offset_shellcode + 5);
+    temp = temp - precEntry;
 	temp = ~temp;
 	temp = temp + 1;
         memcpy(&shellcode[offset_q + 1], &temp, sizeof(temp));
